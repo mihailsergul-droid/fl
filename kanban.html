@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+    <title>Mini Kanban</title>
+    <link rel="stylesheet" href="kanban.css">
+</head>
+<body>
+    <div class="kanban">
+        <div class="search">
+            <input type="text" id="search" placeholder="Поиск карточек...">
+        </div>
+        <div class="board">
+            <div class="column" data-status="todo">
+                <h3>📋 К выполнению</h3>
+                <div class="cards" id="todo"></div>
+                <button class="add-card" onclick="addCard('todo')">✨ Добавить</button>
+            </div>
+            <div class="column" data-status="progress">
+                <h3>⚡ В работе</h3>
+                <div class="cards" id="progress"></div>
+                <button class="add-card" onclick="addCard('progress')">✨ Добавить</button>
+            </div>
+            <div class="column" data-status="done">
+                <h3>✅ Выполнено</h3>
+                <div class="cards" id="done"></div>
+                <button class="add-card" onclick="addCard('done')">✨ Добавить</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно добавления -->
+    <div class="modal" id="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content add-modal">
+            <div class="modal-header">
+                <h3>✨ Новая карточка</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cardTitle">Название</label>
+                    <input type="text" id="cardTitle" placeholder="Введите название карточки..." maxlength="100">
+                    <div class="char-counter"><span id="titleCounter">0</span>/100</div>
+                </div>
+                <div class="form-group">
+                    <label for="cardDescription">Описание</label>
+                    <textarea id="cardDescription" placeholder="Добавьте описание (необязательно)..." maxlength="500"></textarea>
+                    <div class="char-counter"><span id="descCounter">0</span>/500</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="btn-secondary">Отмена</button>
+                <button onclick="saveCard()" class="btn-primary" disabled id="saveBtn">Добавить</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно просмотра -->
+    <div class="modal" id="viewModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content view-modal">
+            <div class="modal-header">
+                <h3 id="viewTitle"></h3>
+                <button class="modal-close" onclick="closeViewModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="card-status" id="cardStatus"></div>
+                <div class="description-section">
+                    <h4>Описание</h4>
+                    <div id="viewDescription" class="description-content"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="move-buttons">
+                    <button onclick="moveCard('todo')" id="moveToTodo" class="move-btn">📋 К выполнению</button>
+                    <button onclick="moveCard('progress')" id="moveToProgress" class="move-btn">⚡ В работе</button>
+                    <button onclick="moveCard('done')" id="moveToDone" class="move-btn">✅ Выполнено</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="kanban.js"></script>
+</body>
+</html>
